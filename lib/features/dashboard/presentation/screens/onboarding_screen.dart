@@ -1,6 +1,6 @@
 import 'package:createrai/commen/widgets/app_button.dart';
 import 'package:createrai/core/theme/app_theme.dart';
-import 'package:createrai/features/dashboard/presentation/screens/dashboard_screen.dart';
+import 'package:createrai/features/auth/presentation/screens/login_screen.dart';
 import 'package:flutter/material.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -48,14 +48,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      _goToDashboard();
+      _goToLogin();
     }
   }
 
-  void _goToDashboard() {
+  void _goToLogin() {
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
-        pageBuilder: (_, __, ___) => const DashboardScreen(),
+        pageBuilder: (_, __, ___) => const LoginScreen(),
         transitionsBuilder: (_, animation, __, child) =>
             FadeTransition(opacity: animation, child: child),
         transitionDuration: const Duration(milliseconds: 400),
@@ -81,7 +81,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                 child: TextButton(
-                  onPressed: _goToDashboard,
+                  onPressed: _goToLogin,
                   child: const Text(
                     'Skip',
                     style: TextStyle(
